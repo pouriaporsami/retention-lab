@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer retention</title><style>
+*{box-sizing:border-box}body{background:#eff2f6;color:#13263b;font:16px/1.5 'Segoe UI',sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:40px 5%}h1{font-size:clamp(36px,5vw,64px);line-height:1;margin:20px 0;letter-spacing:-.055em}nav{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0}section,article{background:white;padding:22px;border-radius:18px}section{flex:1;min-width:155px;color:#536379}strong{display:block;font-size:32px;color:#142338;letter-spacing:-1px}article{margin-bottom:20px}h2{font-size:21px;margin:0 0 18px}.row{display:grid;grid-template-columns:160px 1fr 100px;gap:14px;align-items:center;padding:5px 0;font-size:14px}.row div{background:#edf1f5;border-radius:5px}.row i{display:block;height:16px;border-radius:5px}.row b{text-align:right;font-variant-numeric:tabular-nums}small{font-weight:bold;letter-spacing:.08em}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #e0e6eb}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}p{max-width:76ch}input{font:inherit;padding:8px;border:1px solid #bdc9d2;border-radius:8px;max-width:100%}@media(max-width:600px){main{padding:24px 4%}.row{grid-template-columns:95px 1fr 76px;gap:5px;font-size:12px}article,section{padding:14px}strong{font-size:25px}section{min-width:130px}}
+</style><main>
+<small style="color:#584bae">ANALYSIS / SYNTHETIC DATA</small><h1>Customer retention</h1><p>Can prior usage identify subscribers at risk of leaving?</p>
+<nav><section>ROC AUC<strong>0.715</strong></section><section>Precision<strong>54.3%</strong></section><section>Recall<strong>41.5%</strong></section></nav><article><h2>Observed churn by risk band (%)</h2><div class="row"><span>(-0.001, 0.2]</span><div><i style="width:21.44%;background:#584bae"></i></div><b>14.30</b></div><div class="row"><span>(0.2, 0.4]</span><div><i style="width:43.48%;background:#584bae"></i></div><b>29.00</b></div><div class="row"><span>(0.4, 0.6]</span><div><i style="width:66.57%;background:#584bae"></i></div><b>44.40</b></div><div class="row"><span>(0.6, 0.8]</span><div><i style="width:84.56%;background:#584bae"></i></div><b>56.40</b></div><div class="row"><span>(0.8, 1.0]</span><div><i style="width:100.00%;background:#584bae"></i></div><b>66.70</b></div><p>NumPy logistic regression flagged 94 of 400 accounts at 50%. 43 were false positives. Compare outreach cost with the cost of a missed cancellation.</p></article>
+<article><h2>Method and limits</h2>The last 400 accounts are held out. Standardization uses training rows only. A logistic model ranks simulated cancellations. The synthetic relationship is known and cannot establish real-world performance.</article>
+<article><h2>Results</h2><input aria-label="Filter rows" oninput="filterRows(this.value)" placeholder="Filter table"><div style="overflow:auto"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>band</th>
+      <th>accounts</th>
+      <th>observed_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(-0.001, 0.2]</td>
+      <td>147</td>
+      <td>14.3</td>
+    </tr>
+    <tr>
+      <td>(0.2, 0.4]</td>
+      <td>124</td>
+      <td>29.0</td>
+    </tr>
+    <tr>
+      <td>(0.4, 0.6]</td>
+      <td>72</td>
+      <td>44.4</td>
+    </tr>
+    <tr>
+      <td>(0.6, 0.8]</td>
+      <td>39</td>
+      <td>56.4</td>
+    </tr>
+    <tr>
+      <td>(0.8, 1.0]</td>
+      <td>18</td>
+      <td>66.7</td>
+    </tr>
+  </tbody>
+</table></div></article></main><script>function filterRows(q){for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(q.toLowerCase())}</script></html>
